@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubu &amp; Dudu's Cozy Christmas World 🧸🎄</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Pastel Fairy Lights -->
+  <div class="lights-strand" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">🧸 Bubu &amp; Dudu Christmas</div>
+    <div class="nav-links">
+      <a href="#home">🏠 Home</a>
+      <a href="#mood">🥺 Mood</a>
+      <a href="#surprises">🎁 12 Gifts</a>
+      <a href="#game">🎮 Mini-Game</a>
+      <a href="#cozy-date">☕ Cozy Date</a>
+      <a href="#letter">💌 Letter</a>
+      <a href="#coupons">🎟️ Coupons</a>
+      <button onclick="openCustomize()">✏️ Personalize</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="section-card" id="home">
+      <div class="hero-grid">
+        <div class="hero-gif-wrap">
+          <img src="gifs/christmas.gif" alt="Bubu and Dudu Christmas" />
+        </div>
+        <div class="hero-content">
+          <div class="pill-badge">🎄 Merry Christmas • Made Just For You</div>
+          <h1>Hey <span class="name her-name-slot">Beautiful</span>, welcome to our cozy Christmas world!</h1>
+          <p>
+            I heard you were feeling a little sad today, so Bubu &amp; Dudu built this whole cozy corner just to make you smile. Take your time, play the mini-game, unwrap all 12 gifts, and claim your cuddles!
+          </p>
+          <div class="controls">
+            <button class="btn" id="music-btn" onclick="toggleMusic()">🎵 Cozy Music Box</button>
+            <button class="btn btn-primary" onclick="sendHugBurst(event)">🫂 Instant Bear Hug</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mood Check-In -->
+    <section class="section-card" id="mood">
+      <h2 class="section-title">🥺 How are you feeling right now?</h2>
+      <p class="section-sub">Tap whichever one feels closest—Bubu &amp; Dudu have a special reaction for you.</p>
+      <div class="mood-buttons">
+        <button class="btn mood-btn active" onclick="selectMood('sad', this)">😢 A little sad</button>
+        <button class="btn mood-btn" onclick="selectMood('tired', this)">😴 Tired &amp; drained</button>
+        <button class="btn mood-btn" onclick="selectMood('cold', this)">🥶 Cold &amp; need cuddles</button>
+        <button class="btn mood-btn" onclick="selectMood('missing', this)">🥺 Missing you</button>
+        <button class="btn mood-btn" onclick="selectMood('smiling', this)">😊 Starting to smile</button>
+      </div>
+      <div class="mood-response">
+        <div class="mood-gif"><img id="mood-gif-img" src="gifs/hug.gif" alt="Bubu Dudu Mood" /></div>
+        <div>
+          <h3 id="mood-title" style="color:var(--berry); margin-bottom:6px;">Come here, big Bubu &amp; Dudu hug for you 🫂</h3>
+          <p id="mood-text" style="color:var(--cocoa-soft); line-height:1.6;">
+            It's completely okay to feel sad, even on Christmas. You never have to fake a smile for me. Let me hold you close until the heavy feeling melts away.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Christmas Surprises -->
+    <section class="section-card" id="surprises">
+      <h2 class="section-title">🎁 12 Little Christmas Surprises</h2>
+      <p class="section-sub">Unwrap each numbered box for a sweet reminder, hug, or reason why you mean the world to me.</p>
+      <div class="progress-pill" id="advent-progress">0 / 12 Surprises Unwrapped</div>
+      <div class="advent-grid" id="advent-grid"></div>
+    </section>
+
+    <!-- Mini-Game -->
+    <section class="section-card" id="game">
+      <h2 class="section-title">🎮 Catch the Christmas Hugs &amp; Treats!</h2>
+      <p class="section-sub">Move your mouse or finger across the box to catch falling hearts, cookies, and marshmallows.</p>
+      <div class="game-wrapper">
+        <div class="game-hud">
+          <span>Score: <strong id="game-score" style="color:var(--berry);">0</strong> ❤️</span>
+          <button class="btn btn-primary" id="game-start-btn" onclick="toggleGame()">▶ Start Catching Hearts</button>
+        </div>
+        <div class="game-arena" id="game-arena">
+          <div class="player-basket" id="player-basket">🧺</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cozy Date Night Builder -->
+    <section class="section-card" id="cozy-date">
+      <h2 class="section-title">☕ Cozy Christmas Date Builder</h2>
+      <p class="section-sub">Customize your virtual hot cocoa and pick what we're watching tonight!</p>
+      <div class="date-grid">
+        <div class="date-panel">
+          <h3>☕ Virtual Hot Cocoa Bar</h3>
+          <div style="font-size:2.6rem;">☕✨</div>
+          <div class="toppings-display" id="toppings-display">⚪ ⚪</div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn" onclick="addTopping('⚪')">+ Marshmallow</button>
+            <button class="btn" onclick="addTopping('🍫')">+ Choco Chip</button>
+            <button class="btn" onclick="addTopping('🍪')">+ Cookie</button>
+          </div>
+        </div>
+
+        <div class="date-panel">
+          <h3>🎬 Christmas Movie Picker</h3>
+          <div style="font-size:2.6rem; margin-bottom:10px;">🍿🧸</div>
+          <p id="movie-choice" style="font-weight:800; color:var(--pine); margin-bottom:16px;">🎬 Home Alone + Hot Cocoa</p>
+          <button class="btn btn-primary" onclick="pickMovie()">Shuffle Movie Idea ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sealed Love Letter -->
+    <section class="section-card" id="letter">
+      <h2 class="section-title">💌 A Sealed Christmas Letter For You</h2>
+      <p class="section-sub">Tap the wax seal below to open your letter.</p>
+      <div class="envelope-box">
+        <div class="envelope-sealed" id="envelope-sealed" onclick="openEnvelope()">
+          <div class="wax-seal">💌</div>
+          <h3 style="color:var(--berry); margin-bottom:6px;">For <span class="her-name-slot">Beautiful</span></h3>
+          <p style="color:var(--cocoa-soft); font-size:0.92rem;">Tap to break the seal &amp; read ✨</p>
+        </div>
+        <div class="letter-content" id="letter-content">
+          <p><strong>Dear <span class="her-name-slot">Beautiful</span>,</strong></p>
+          <p id="custom-letter-body">
+            I know today didn't start off feeling as bright as you hoped, and I just wanted to remind you that it's okay to have quiet, sad moments—even on Christmas. You don't have to carry anything alone.
+          </p>
+          <p>
+            Just like Bubu &amp; Dudu, I'm always in your corner with warm hugs, bad jokes, your favorite snacks, and all the patience in the world. Thank you for being you, for your kind heart, and for making my life so much sweeter just by being in it.
+          </p>
+          <p style="font-weight:800; color:var(--berry);">Merry Christmas, my favorite person. Always yours, <span class="from-name-slot">Your Dudu</span> 🧸❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coupons -->
+    <section class="section-card" id="coupons">
+      <h2 class="section-title">🎟️ Redeemable Bubu &amp; Dudu Coupons</h2>
+      <p class="section-sub">Click any coupon to claim it—no expiration date, ever.</p>
+      <div class="coupons-grid" id="coupons-grid"></div>
+    </section>
+  </main>
+
+  <footer>Made with lots of Bubu &amp; Dudu love this Christmas ❄️🧸</footer>
+
+  <div class="toast" id="toast">🫂 Sending a giant Bubu &amp; Dudu squeeze!</div>
+
+  <!-- Gift Modal -->
+  <div class="modal-overlay" id="gift-modal" onclick="if(event.target.id==='gift-modal') closeGiftModal()">
+    <div class="modal-box">
+      <div class="modal-gif"><img id="modal-gif-img" src="" alt="Bubu and Dudu" /></div>
+      <h2 class="modal-title" id="modal-title">Title</h2>
+      <p class="modal-body" id="modal-body">Body</p>
+      <button class="btn btn-primary" onclick="closeGiftModal()">Yay, Thank You! ✨</button>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal-overlay" id="customize-modal" onclick="if(event.target.id==='customize-modal') closeCustomize()">
+    <div class="modal-box">
+      <h2 class="modal-title">✏️ Personalize This Website</h2>
+      <div class="form-group">
+        <label for="input-her">Her Name / Nickname</label>
+        <input id="input-her" type="text" placeholder="e.g., Beautiful, Babe, or her name" />
+      </div>
+      <div class="form-group">
+        <label for="input-from">Your Name</label>
+        <input id="input-from" type="text" placeholder="e.g., Your Dudu, or your name" />
+      </div>
+      <div class="form-group">
+        <label for="input-note">Custom Christmas Letter Paragraph (optional)</label>
+        <textarea id="input-note" rows="3" placeholder="Write your own sweet message..."></textarea>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:14px;">
+        <button class="btn btn-primary" onclick="savePersonalization()">Save ✨</button>
+        <button class="btn" onclick="closeCustomize()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
